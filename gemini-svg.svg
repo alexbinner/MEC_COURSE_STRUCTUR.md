@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E293B" flood-opacity="0.08" />
+    </filter>
+    
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    
+    <pattern id="bg-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.5" fill="#CBD5E1" opacity="0.5" />
+    </pattern>
+    
+    <clipPath id="preview-clip">
+      <rect width="656" height="260" rx="16" />
+    </clipPath>
+  </defs>
+
+  
+  <rect width="800" height="800" fill="#F0F9FF" />
+  <rect width="800" height="800" fill="url(#bg-dots)" />
+
+  
+  <circle cx="740" cy="740" r="120" fill="#BAE6FD" opacity="0.4" />
+  <circle cx="60" cy="70" r="80" fill="#FEF08A" opacity="0.5" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="40" width="720" height="720" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </g>
+
+  
+  <path d="M40 68 C40 52.536 52.536 40 68 40 L732 40 C747.464 40 760 52.536 760 68 L760 120 L40 120 Z" fill="url(#header-grad)" />
+  
+  
+  <text x="72" y="88" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, &#39;Meiryo&#39;, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" letter-spacing="1.5">
+    生徒さんの作品・成果物
+  </text>
+
+  
+  <g id="logo-area" transform="translate(580, 54)">
+    <rect width="150" height="52" rx="10" fill="#FFFFFF" />
+    <circle cx="26" cy="26" r="14" fill="#3B82F6" />
+    <path d="M20 26 L25 31 L33 21" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="48" y="24" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">
+      プログラミング教室
+    </text>
+    <text x="48" y="39" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3B82F6" letter-spacing="0.5">
+      KIDS CODE
+    </text>
+  </g>
+
+  
+  <g id="project-preview" transform="translate(72, 144)">
+    <g clip-path="url(#preview-clip)">
+      
+      <rect width="656" height="260" fill="#0F172A" />
+      
+      <circle cx="80" cy="50" r="2" fill="#FFFFFF" opacity="0.8" />
+      <circle cx="190" cy="90" r="1.5" fill="#FDE047" />
+      <circle cx="320" cy="40" r="2.5" fill="#FFFFFF" opacity="0.6" />
+      <circle cx="480" cy="70" r="2" fill="#38BDF8" />
+      <circle cx="590" cy="140" r="1.5" fill="#FFFFFF" opacity="0.9" />
+      <circle cx="140" cy="210" r="2" fill="#FFFFFF" opacity="0.7" />
+      <circle cx="520" cy="220" r="2" fill="#FDE047" opacity="0.8" />
+
+      
+      <text x="24" y="36" font-family="monospace" font-size="18" font-weight="bold" fill="#38BDF8">SCORE: 1250</text>
+      <text x="530" y="36" font-family="monospace" font-size="18" font-weight="bold" fill="#F43F5E">♥♥♥</text>
+
+      
+      <g transform="translate(150, 145)">
+        <polygon points="0,-22 45,0 0,22 10,0" fill="#38BDF8" />
+        <polygon points="-14,-8 6,0 -14,8" fill="#F59E0B" />
+      </g>
+
+      
+      <rect x="215" y="141" width="36" height="8" rx="4" fill="#FDE047" />
+      <rect x="285" y="141" width="36" height="8" rx="4" fill="#FDE047" />
+
+      
+      <g transform="translate(420, 145)">
+        <polygon points="-24,-18 12,-26 28,-4 18,22 -16,24 -28,2" fill="#64748B" stroke="#94A3B8" stroke-width="2" />
+        <circle cx="-6" cy="-6" r="5" fill="#475569" />
+        <circle cx="10" cy="8" r="4" fill="#475569" />
+      </g>
+      <g transform="translate(530, 95)">
+        <rect x="-18" y="-14" width="36" height="28" rx="6" fill="#A855F7" />
+        <rect x="-10" y="-6" width="6" height="6" fill="#FFFFFF" />
+        <rect x="4" y="-6" width="6" height="6" fill="#FFFFFF" />
+      </g>
+    </g>
+    <rect width="656" height="260" rx="16" fill="none" stroke="#CBD5E1" stroke-width="2" />
+  </g>
+
+  
+  <g id="meta-badges" transform="translate(72, 424)">
+    
+    <rect x="0" y="0" width="228" height="40" rx="20" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" />
+    <text x="20" y="25" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="14" font-weight="bold" fill="#B45309">
+      学年：小学 4 年生（10歳）
+    </text>
+
+    
+    <rect x="244" y="0" width="210" height="40" rx="20" fill="#DCFCE7" stroke="#10B981" stroke-width="1.5" />
+    <text x="264" y="25" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="14" font-weight="bold" fill="#047857">
+      使用言語：Scratch
+    </text>
+  </g>
+
+  
+  <g id="project-title" transform="translate(72, 484)">
+    <text x="0" y="16" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="13" font-weight="bold" fill="#3B82F6">
+      ■ 作品タイトル
+    </text>
+    <text x="0" y="52" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="28" font-weight="bold" fill="#1E293B">
+      宇宙大作戦！いんせきシューティング
+    </text>
+    <line x1="0" y1="68" x2="656" y2="68" stroke="#E2E8F0" stroke-width="2" />
+  </g>
+
+  
+  <g id="bottom-section" transform="translate(72, 572)">
+    
+    
+    <g id="description-area">
+      <text x="0" y="16" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="13" font-weight="bold" fill="#3B82F6">
+        ■ 作品の説明・工夫したポイント
+      </text>
+      <rect x="0" y="26" width="476" height="134" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+      
+      <text x="16" y="54" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="14" fill="#1E293B">
+        宇宙船を上下に動かして、迫ってくる隕石やUFOをビームで
+      </text>
+      <text x="16" y="78" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="14" fill="#1E293B">
+        撃ち落とすアクションゲームを作りました。
+      </text>
+      <text x="16" y="102" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="14" fill="#1E293B">
+        クローン機能と乱数を使って、隕石のスピードや大きさ、
+      </text>
+      <text x="16" y="126" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="14" fill="#1E293B">
+        出てくる場所が毎回ランダムに変わるように工夫しました！
+      </text>
+    </g>
+
+    
+    <g id="qr-area" transform="translate(496, 0)">
+      <rect x="0" y="0" width="160" height="160" rx="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" />
+      
+      <rect x="35" y="16" width="90" height="90" rx="6" fill="#FFFFFF" />
+      <g transform="translate(43, 24)" fill="#1E293B">
+        
+        <rect x="0" y="0" width="21" height="21" fill="none" stroke="#1E293B" stroke-width="3" />
+        <rect x="6" y="6" width="9" height="9" />
+        
+        <rect x="53" y="0" width="21" height="21" fill="none" stroke="#1E293B" stroke-width="3" />
+        <rect x="59" y="6" width="9" height="9" />
+        
+        <rect x="0" y="53" width="21" height="21" fill="none" stroke="#1E293B" stroke-width="3" />
+        <rect x="6" y="59" width="9" height="9" />
+        
+        <rect x="28" y="4" width="6" height="6" />
+        <rect x="40" y="10" width="6" height="12" />
+        <rect x="28" y="22" width="12" height="6" />
+        <rect x="6" y="28" width="12" height="6" />
+        <rect x="28" y="34" width="18" height="6" />
+        <rect x="54" y="28" width="6" height="18" />
+        <rect x="66" y="34" width="8" height="6" />
+        <rect x="28" y="46" width="6" height="12" />
+        <rect x="42" y="52" width="12" height="6" />
+        <rect x="60" y="52" width="14" height="6" />
+        <rect x="34" y="66" width="18" height="8" />
+        <rect x="58" y="64" width="6" height="10" />
+      </g>
+      
+      <text x="80" y="128" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">
+        作品URLはこちら
+      </text>
+      <text x="80" y="146" font-family="&#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">
+        スマホで遊んでみよう！
+      </text>
+    </g>
+
+  </g>
+</svg>
