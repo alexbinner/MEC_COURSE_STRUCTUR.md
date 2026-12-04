@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Learning Progression & JS English Framework</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & Press Start 2P (for subtle pixel accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        pixel: ['"Press Start 2P"', 'monospace'],
+                    },
+                    colors: {
+                        mc: {
+                            emerald: '#10b981',
+                            emeraldDark: '#059669',
+                            grass: '#4ade80',
+                            dirt: '#78350f',
+                            sky: '#0ea5e9',
+                            gold: '#f59e0b',
+                            diamond: '#06b6d4',
+                            obsidian: '#0f172a',
+                            stone: '#334155'
+                        }
+                    },
+                    boxShadow: {
+                        'block': '0 4px 0 0 rgba(15, 23, 42, 0.15)',
+                        'block-emerald': '0 4px 0 0 #047857',
+                        'block-sky': '0 4px 0 0 #0369a1',
+                        'block-gold': '0 4px 0 0 #b45309',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle Voxel / Grid Background Pattern */
+        .voxel-bg {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .voxel-dark-bg {
+            background-color: #0f172a;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 voxel-bg antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white shadow-block-emerald group-hover:translate-y-0.5 transition-transform">
+                        <!-- Custom Voxel Cube SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">
+                            Craft<span class="text-emerald-600">&</span>Code Edu
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wide">
+                            マイクラ学習 × JS English
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#minecraft-progression" class="hover:text-emerald-600 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-xs bg-emerald-500"></span>
+                        Minecraft Units 1–12
+                    </a>
+                    <a href="#top5-roadmap" class="hover:text-amber-600 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-xs bg-amber-500"></span>
+                        Top 5 Prototypen
+                    </a>
+                    <a href="#js-curriculum" class="hover:text-sky-600 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-xs bg-sky-500"></span>
+                        39 JS Lernspiele
+                    </a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-block active:translate-y-0.5 transition-all cursor-pointer" title="Als eigenständige index.html speichern">
+                        <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+                        <span class="hidden sm:inline">Download index.html</span>
+                        <span class="sm:hidden">HTML</span>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Menü öffnen">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#minecraft-progression" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+                1. Minecraft Learning Progression (Units 1–12)
+            </a>
+            <a href="#top5-roadmap" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700">
+                2. Top 5 MVP Prototypen-Roadmap
+            </a>
+            <a href="#js-curriculum" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">
+                3. English Learning with JavaScript (39 Spiele)
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-200/80">
+        <!-- Decorative Floating Voxel Blocks -->
+        <div class="hidden lg:block absolute top-14 left-10 w-12 h-12 rounded-xl bg-emerald-500/10 border-2 border-emerald-500/20 rotate-12 pointer-events-none"></div>
+        <div class="hidden lg:block absolute bottom-16 right-14 w-16 h-16 rounded-2xl bg-sky-500/10 border-2 border-sky-500/20 -rotate-12 pointer-events-none"></div>
+        <div class="hidden lg:block absolute top-28 right-1/4 w-8 h-8 rounded-lg bg-amber-500/15 border-2 border-amber-500/25 rotate-45 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-6 shadow-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Bilinguales EdTech Curriculum · DE / EN / JP</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.15] mb-6">
+                    Kreatives Bauen trifft auf <br class="hidden sm:inline" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600">
+                        interaktives Sprachenlernen
+                    </span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+                    Ein strukturiertes Gesamtkonzept aus <strong>12 Minecraft-Lerneinheiten</strong> (マイクラ学習のステップアップ) und einem <strong>4-stufigen JavaScript-Lernzyklus</strong> mit 39 interaktiven Mini-Games für nachhaltigen Lernerfolg.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+                    <a href="#minecraft-progression" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base shadow-block-emerald active:translate-y-0.5 transition-all">
+                        <i data-lucide="blocks" class="w-5 h-5"></i>
+                        <span>Minecraft Units 1–12 ansehen</span>
+                    </a>
+                    <a href="#top5-roadmap" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm sm:text-base shadow-block active:translate-y-0.5 transition-all">
+                        <i data-lucide="gamepad-2" class="w-5 h-5 text-amber-500"></i>
+                        <span>Top 5 Prototypen & JS-Spiele</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="mt-12 pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-white/80 rounded-2xl p-3.5 border border-slate-200/70">
+                        <div class="font-display font-extrabold text-2xl text-emerald-600">4</div>
+                        <div class="text-xs font-medium text-slate-500">Minecraft Projekte</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-3.5 border border-slate-200/70">
+                        <div class="font-display font-extrabold text-2xl text-sky-600">12</div>
+                        <div class="text-xs font-medium text-slate-500">Aufbauende Units</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-3.5 border border-slate-200/70">
+                        <div class="font-display font-extrabold text-2xl text-amber-500">Top 5</div>
+                        <div class="text-xs font-medium text-slate-500">MVP Prototypen</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-3.5 border border-slate-200/70">
+                        <div class="font-display font-extrabold text-2xl text-indigo-600">39</div>
+                        <div class="text-xs font-medium text-slate-500">JS Lernspiele</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 1: MINECRAFT LEARNING PROGRESSION -->
+    <section id="minecraft-progression" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        Modul 01 · Curriculum & Spatial Thinking
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">
+                        Minecraft Learning Progression
+                        <span class="block sm:inline text-emerald-600 font-bold text-xl sm:text-3xl mt-1 sm:mt-0">
+                            ｜ マイクラ学習のステップアップ
+                        </span>
+                    </h2>
+                    <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                        <strong>4 Creative Projects ｜ 4つのクリエイティブプロジェクト · Units 1–12 ｜ 全12ユニット</strong>
+                    </p>
+                    <p class="mt-2 text-sm sm:text-base text-slate-500 leading-relaxed">
+                        Each project gradually develops children's spatial awareness, mathematical thinking, and creative problem-solving skills.
+                        <span class="block text-slate-400 mt-0.5">各プロジェクトを通して、子どもたちの空間認識力や数学的思考力、創造的な問題解決力を段階的に育てます。</span>
+                    </p>
+                </div>
+
+                <!-- View Toggle & Notes Persistence Info -->
+                <div class="flex flex-wrap items-center gap-2 self-start lg:self-end">
+                    <button id="btn-view-cards" onclick="toggleMcView('cards')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                        Projekt-Karten
+                    </button>
+                    <button id="btn-view-table" onclick="toggleMcView('table')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer flex items-center gap-1.5">
+                        <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                        Lehrplan-Tabelle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards View (Default, responsive 4-column grid) -->
+            <div id="mc-cards-view" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <!-- Project 1: Animal Farm -->
+                <article class="group bg-slate-50 rounded-2xl border-2 border-slate-200/90 hover:border-emerald-500 p-6 flex flex-col justify-between transition-all hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-display font-bold text-xs tracking-wide shadow-xs">
+                                Units 1–3
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-xs border border-sky-200">
+                                English: "What"
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4 text-2xl border border-emerald-200">
+                            🐄
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">
+                            Animal Farm
+                        </h3>
+                        <p class="text-xs font-semibold text-emerald-700 mb-4">
+                            動物たち / 動物農場
+                        </p>
+
+                        <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 mb-4">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                Main Learning Focus ｜ 主な学習内容
+                            </div>
+                            <div class="font-semibold text-sm text-slate-800">
+                                Position & Location
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                位置・場所
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Comment Box -->
+                    <div class="pt-3 border-t border-slate-200/80">
+                        <label class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
+                            <span>Comments ｜ コメント</span>
+                            <span class="text-emerald-600 text-[10px] opacity-0 transition-opacity" id="saved-p1">Gespeichert ✓</span>
+                        </label>
+                        <input type="text" data-project="p1" placeholder="Notiz hinzufügen (z.B. Vokabeln: Cow, Sheep, In/On/Under)..." 
+                            class="mc-comment-input w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-slate-700 placeholder:text-slate-400" />
+                    </div>
+                </article>
+
+                <!-- Project 2: Zoo -->
+                <article class="group bg-slate-50 rounded-2xl border-2 border-slate-200/90 hover:border-sky-500 p-6 flex flex-col justify-between transition-all hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-sky-600 text-white font-display font-bold text-xs tracking-wide shadow-xs">
+                                Units 4–6
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-xs border border-sky-200">
+                                English: "Who"
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mb-4 text-2xl border border-sky-200">
+                            🦁
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">
+                            Zoo
+                        </h3>
+                        <p class="text-xs font-semibold text-sky-700 mb-4">
+                            動物園
+                        </p>
+
+                        <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 mb-4">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                Main Learning Focus ｜ 主な学習内容
+                            </div>
+                            <div class="font-semibold text-sm text-slate-800">
+                                Shapes & Coordinates
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                図形・座標
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Comment Box -->
+                    <div class="pt-3 border-t border-slate-200/80">
+                        <label class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
+                            <span>Comments ｜ コメント</span>
+                            <span class="text-sky-600 text-[10px] opacity-0 transition-opacity" id="saved-p2">Gespeichert ✓</span>
+                        </label>
+                        <input type="text" data-project="p2" placeholder="Notiz hinzufügen (z.B. X/Y/Z Koordinaten, Gehege-Formen)..." 
+                            class="mc-comment-input w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-slate-700 placeholder:text-slate-400" />
+                    </div>
+                </article>
+
+                <!-- Project 3: Secret Base -->
+                <article class="group bg-slate-50 rounded-2xl border-2 border-slate-200/90 hover:border-amber-500 p-6 flex flex-col justify-between transition-all hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-amber-500 text-white font-display font-bold text-xs tracking-wide shadow-xs">
+                                Units 7–9
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs border border-amber-200">
+                                English: "How"
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4 text-2xl border border-amber-200">
+                            🏰
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">
+                            Secret Base
+                        </h3>
+                        <p class="text-xs font-semibold text-amber-700 mb-4">
+                            秘密の基地
+                        </p>
+
+                        <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 mb-4">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                Main Learning Focus ｜ 主な学習内容
+                            </div>
+                            <div class="font-semibold text-sm text-slate-800">
+                                Dimensions & Geometry
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                寸法・幾何学
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Comment Box -->
+                    <div class="pt-3 border-t border-slate-200/80">
+                        <label class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
+                            <span>Comments ｜ コメント</span>
+                            <span class="text-amber-600 text-[10px] opacity-0 transition-opacity" id="saved-p3">Gespeichert ✓</span>
+                        </label>
+                        <input type="text" data-project="p3" placeholder="Notiz hinzufügen (z.B. Volumen, Höhe/Breite, How tall/big)..." 
+                            class="mc-comment-input w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-700 placeholder:text-slate-400" />
+                    </div>
+                </article>
+
+                <!-- Project 4: Amusement Park -->
+                <article class="group bg-slate-50 rounded-2xl border-2 border-slate-200/90 hover:border-indigo-500 p-6 flex flex-col justify-between transition-all hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-display font-bold text-xs tracking-wide shadow-xs">
+                                Units 10–12
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs border border-indigo-200">
+                                English: "Where"
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4 text-2xl border border-indigo-200">
+                            🎡
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">
+                            Amusement Park
+                        </h3>
+                        <p class="text-xs font-semibold text-indigo-700 mb-4">
+                            遊園地
+                        </p>
+
+                        <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 mb-4">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                Main Learning Focus ｜ 主な学習内容
+                            </div>
+                            <div class="font-semibold text-sm text-slate-800">
+                                Symmetry & Patterns
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                対称性・パターン
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Comment Box -->
+                    <div class="pt-3 border-t border-slate-200/80">
+                        <label class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
+                            <span>Comments ｜ コメント</span>
+                            <span class="text-indigo-600 text-[10px] opacity-0 transition-opacity" id="saved-p4">Gespeichert ✓</span>
+                        </label>
+                        <input type="text" data-project="p4" placeholder="Notiz hinzufügen (z.B. Achsensymmetrie, Wegbeschreibung)..." 
+                            class="mc-comment-input w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-700 placeholder:text-slate-400" />
+                    </div>
+                </article>
+            </div>
+
+            <!-- Table View (Hidden by default, toggleable) -->
+            <div id="mc-table-view" class="hidden overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-xs">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                            <th class="py-4 px-5 font-semibold rounded-tl-xl">Units (ユニット)</th>
+                            <th class="py-4 px-5 font-semibold">Project (プロジェクト)</th>
+                            <th class="py-4 px-5 font-semibold">Main Learning Focus (主な学習内容)</th>
+                            <th class="py-4 px-5 font-semibold">English</th>
+                            <th class="py-4 px-5 font-semibold rounded-tr-xl">Comments (コメント)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm">
+                        <tr class="hover:bg-emerald-50/50 transition-colors">
+                            <td class="py-4 px-5 font-bold text-emerald-700 whitespace-nowrap">1–3</td>
+                            <td class="py-4 px-5 font-semibold text-slate-900">Animal Farm <span class="text-slate-500 font-normal block sm:inline">(動物たち / 動物農場)</span></td>
+                            <td class="py-4 px-5 text-slate-700">Position & Location <span class="text-slate-500 block sm:inline">(位置・場所)</span></td>
+                            <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold text-xs">What</span></td>
+                            <td class="py-4 px-5">
+                                <input type="text" data-project="p1" placeholder="xxxx" class="mc-comment-input w-full min-w-[180px] px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:border-emerald-500 focus:outline-none" />
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-sky-50/50 transition-colors">
+                            <td class="py-4 px-5 font-bold text-sky-700 whitespace-nowrap">4–6</td>
+                            <td class="py-4 px-5 font-semibold text-slate-900">Zoo <span class="text-slate-500 font-normal">｜ 動物園</span></td>
+                            <td class="py-4 px-5 text-slate-700">Shapes & Coordinates <span class="text-slate-500">｜ 図形・座標</span></td>
+                            <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 font-bold text-xs">Who</span></td>
+                            <td class="py-4 px-5">
+                                <input type="text" data-project="p2" placeholder="xxxx" class="mc-comment-input w-full min-w-[180px] px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:border-sky-500 focus:outline-none" />
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50/50 transition-colors">
+                            <td class="py-4 px-5 font-bold text-amber-700 whitespace-nowrap">7–9</td>
+                            <td class="py-4 px-5 font-semibold text-slate-900">Secret Base <span class="text-slate-500 font-normal">｜ 秘密の基地</span></td>
+                            <td class="py-4 px-5 text-slate-700">Dimensions & Geometry <span class="text-slate-500">｜ 寸法・幾何学</span></td>
+                            <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 font-bold text-xs">How</span></td>
+                            <td class="py-4 px-5">
+                                <input type="text" data-project="p3" placeholder="xxxx" class="mc-comment-input w-full min-w-[180px] px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:border-amber-500 focus:outline-none" />
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50/50 transition-colors">
+                            <td class="py-4 px-5 font-bold text-indigo-700 whitespace-nowrap">10–12</td>
+                            <td class="py-4 px-5 font-semibold text-slate-900">Amusement Park <span class="text-slate-500 font-normal">｜ 遊園地</span></td>
+                            <td class="py-4 px-5 text-slate-700">Symmetry & Patterns <span class="text-slate-500">｜ 対称性・パターン</span></td>
+                            <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs">Where</span></td>
+                            <td class="py-4 px-5">
+                                <input type="text" data-project="p4" placeholder="xxxx" class="mc-comment-input w-full min-w-[180px] px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP 5 PROTOTYPEN-ROADMAP (DARK HIGH-CONTRAST SECTION) -->
+    <section id="top5-roadmap" class="py-16 sm:py-24 voxel-dark-bg text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
+                    <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+                    MVP Entwicklungs-Strategie
+                </div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight mb-4">
+                    Welche Spiele würde ich zuerst entwickeln?
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Meine <strong>Top 5 für einen ersten Prototyp</strong> – damit deckst du sofort den vollständigen pädagogischen Lernzyklus ab:
+                </p>
+
+                <!-- Learning Cycle Pill Flow -->
+                <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-slate-800/90 border border-slate-700 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold">
+                    <span class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30">1. Entdecken</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+                    <span class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">2. Verstehen</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+                    <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">3. Üben</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+                    <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">4. Überprüfen</span>
+                </div>
+            </div>
+
+            <!-- Top 5 Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+                <!-- MVP 1 -->
+                <div onclick="openGameModal('Picture Explorer')" class="group cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-sky-400 rounded-2xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-sky-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center">
+                                #1
+                            </span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400 bg-sky-950/80 px-2.5 py-1 rounded-md border border-sky-800">
+                                Entdecken
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-sky-300 transition-colors mb-2">
+                            Picture Explorer
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Neue Wörter visuell im Kontext entdecken und direkt mit Audio verknüpfen.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-semibold text-sky-400">
+                        <span>Phase 01 · Discover</span>
+                        <span class="group-hover:translate-x-1 transition-transform">Demo →</span>
+                    </div>
+                </div>
+
+                <!-- MVP 2 -->
+                <div onclick="openGameModal('Sentence Builder')" class="group cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-indigo-400 rounded-2xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-500 text-white font-display font-extrabold text-sm flex items-center justify-center">
+                                #2
+                            </span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 bg-indigo-950/80 px-2.5 py-1 rounded-md border border-indigo-800">
+                                Verstehen
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-indigo-300 transition-colors mb-2">
+                            Sentence Builder
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Englische Sätze wie Bausteine zusammensetzen und Satzstrukturen begreifen.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-semibold text-indigo-400">
+                        <span>Phase 02 · Learn</span>
+                        <span class="group-hover:translate-x-1 transition-transform">Demo →</span>
+                    </div>
+                </div>
+
+                <!-- MVP 3 -->
+                <div onclick="openGameModal('Memory Game')" class="group cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400 rounded-2xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center">
+                                #3
+                            </span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-md border border-emerald-800">
+                                Üben
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-emerald-300 transition-colors mb-2">
+                            Memory Game
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Vokabeln und Bildpaare spielerisch wiederholen und im Langzeitgedächtnis festigen.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
+                        <span>Phase 03 · Practice</span>
+                        <span class="group-hover:translate-x-1 transition-transform">Demo →</span>
+                    </div>
+                </div>
+
+                <!-- MVP 4 -->
+                <div onclick="openGameModal('Whack-a-Word')" class="group cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400 rounded-2xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center">
+                                #4
+                            </span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-md border border-emerald-800">
+                                Üben (Speed)
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-emerald-300 transition-colors mb-2">
+                            Whack-a-Word
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Reaktionsgeschwindigkeit und blitzschnelle Worterkennung unter Zeitdruck trainieren.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
+                        <span>Phase 03 · Practice</span>
+                        <span class="group-hover:translate-x-1 transition-transform">Demo →</span>
+                    </div>
+                </div>
+
+                <!-- MVP 5 -->
+                <div onclick="openGameModal('Multiple Choice Quiz')" class="group cursor-pointer bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 rounded-2xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center">
+                                #5
+                            </span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-950/80 px-2.5 py-1 rounded-md border border-amber-800">
+                                Überprüfen
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-amber-300 transition-colors mb-2">
+                            Quiz <span class="text-xs font-normal text-slate-400 block">(Multiple Choice)</span>
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Den eigenen Lernerfolg gezielt überprüfen und Fortschritte sichtbar machen.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+                        <span>Phase 04 · Challenge</span>
+                        <span class="group-hover:translate-x-1 transition-transform">Demo →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 2: ENGLISH LEARNING WITH JAVASCRIPT (39 GAMES EXPLORER) -->
+    <section id="js-curriculum" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                        Modul 02 · Interactive Game Engine
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">
+                        English Learning with JavaScript
+                    </h2>
+                    <p class="mt-2 text-slate-600 text-base sm:text-lg">
+                        Alle <strong>39 interaktiven Spiel- und Lernmechaniken</strong> strukturiert in 4 didaktischen Phasen. Klicke auf eine Karte für Details oder teste direkt die <strong>Top-5-MVP-Demos</strong>!
+                    </p>
+                </div>
+
+                <!-- Search & Top-5 Filter -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="game-search" placeholder="Spiel suchen (z.B. Bingo, Quiz)..." 
+                            class="w-full sm:w-64 pl-9 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" />
+                    </div>
+                    <button id="toggle-mvp-only" onclick="toggleMvpFilter()" class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer">
+                        <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                        <span>Nur Top 5 MVP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Phase Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-8 pb-4 border-b border-slate-200" id="phase-tabs">
+                <button onclick="setPhaseFilter('all')" data-phase="all" class="phase-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all cursor-pointer">
+                    Alle Phasen (39)
+                </button>
+                <button onclick="setPhaseFilter('01')" data-phase="01" class="phase-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sky-400 transition-all cursor-pointer">
+                    01 – DISCOVER｜導入 (8)
+                </button>
+                <button onclick="setPhaseFilter('02')" data-phase="02" class="phase-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition-all cursor-pointer">
+                    02 – LEARN｜説明 (8)
+                </button>
+                <button onclick="setPhaseFilter('03')" data-phase="03" class="phase-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer">
+                    03 – PRACTICE｜練習 (13)
+                </button>
+                <button onclick="setPhaseFilter('04')" data-phase="04" class="phase-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-amber-400 transition-all cursor-pointer">
+                    04 – CHALLENGE｜確認 (10)
+                </button>
+            </div>
+
+            <!-- Dynamic Phases & Games Container -->
+            <div id="phases-container" class="space-y-12">
+                <!-- Populated dynamically via JavaScript for clean state management -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-search-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-800">Kein passendes Spiel gefunden</h3>
+                <p class="text-sm text-slate-500 mt-1">Versuche einen anderen Suchbegriff oder setze den Filter zurück.</p>
+                <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">
+                    Filter zurücksetzen
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold">
+                        <i data-lucide="box" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-white text-sm">
+                            Minecraft Learning Progression & JS English Framework
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            マイクラ学習のステップアップ · 12 Units & 39 Interactive JS Learning Games
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Als index.html herunterladen</span>
+                    </button>
+                    <a href="#" class="text-xs hover:text-white transition-colors">Nach oben ↑</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Game Preview / Details Modal -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+            <!-- Modal Header -->
+            <div id="modal-header" class="px-6 py-5 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <div id="modal-phase-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1">
+                        Phase 01 · DISCOVER
+                    </div>
+                    <h3 id="modal-title" class="font-display font-extrabold text-xl">
+                        Picture Explorer
+                    </h3>
+                </div>
+                <button onclick="closeGameModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer" aria-label="Schließen">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-5">
+                <div id="modal-mvp-banner" class="hidden items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+                    <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500 shrink-0"></i>
+                    <span id="modal-mvp-text">Top 5 MVP Prototyp – Empfohlen für den ersten Release!</span>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Lernziel & Mechanik</h4>
+                    <p id="modal-desc" class="text-sm text-slate-700 leading-relaxed">
+                        Beschreibung der Spielmechanik.
+                    </p>
+                </div>
+
+                <!-- Interactive Mini-Sandbox inside Modal -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                            <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i>
+                            Interaktive Mini-Vorschau
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-400">JS Prototype</span>
+                    </div>
+                    <div id="modal-sandbox" class="min-h-[120px] flex flex-col items-center justify-center text-center">
+                        <!-- Dynamic mini-game preview -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                <span class="text-xs text-slate-500">Kombinierbar mit Units 1–12</span>
+                <button onclick="closeGameModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+                    Schließen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // 1. Complete Dataset of all 4 Phases & 39 Games
+        const CURRICULUM_DATA = [
+            {
+                id: '01',
+                code: '01 – DISCOVER｜導入',
+                subtitle: 'Explore new words · Neue Wörter entdecken',
+                color: 'sky',
+                badgeBg: 'bg-sky-100 text-sky-800 border-sky-200',
+                headerBg: 'from-sky-600 to-cyan-600',
+                games: [
+                    { name: 'Picture Explorer', mvpRank: 1, mvpRole: 'Entdecken', desc: 'Interaktive Wimmelbilder (z. B. Animal Farm oder Zoo) anklicken, um englische Vokabeln samt Aussprache zu entdecken.' },
+                    { name: 'Mystery Box', desc: 'Eine geheimnisvolle Minecraft-Truhe öffnet sich schrittweise – Kinder erraten das englische Wort anhand von Hinweisen.' },
+                    { name: 'Word Cloud', desc: 'Visuelle Wortwolke zu einem Themengebiet (What/Who/How/Where) zum freien Erkunden und Anhören.' },
+                    { name: "What's in the Picture?", desc: 'Verdeckte oder herangezoomte Bildausschnitte erkennen und das passende englische Wort zuordnen.' },
+                    { name: 'Sound Guessing', desc: 'Tiergeräusche, Umgebungs-Sounds oder gesprochene Hinweise hören und dem richtigen Objekt zuordnen.' },
+                    { name: 'Flashcard Explorer', desc: 'Interaktive Wendekarten mit Bild, englischem Begriff, japanischer/deutscher Übersetzung und Audio.' },
+                    { name: 'Find the Object', desc: 'Wimmelbild-Suche nach bestimmten englischen Begriffen ("Find the sheep behind the tree").' },
+                    { name: 'Word of the Day', desc: 'Tägliches Highlight-Wort mit Beispielsatz aus der aktuellen Minecraft-Lerneinheit.' }
+                ]
+            },
+            {
+                id: '02',
+                code: '02 – LEARN｜説明',
+                subtitle: 'Understand · Strukturen & Sätze verstehen',
+                color: 'indigo',
+                badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+                headerBg: 'from-indigo-600 to-violet-600',
+                games: [
+                    { name: 'Slideshow', desc: 'Kompakte, visuelle Mini-Lektionen erklären neue Satzmuster (z. B. Präpositionen oder Fragewörter).' },
+                    { name: 'Sentence Builder', mvpRank: 2, mvpRole: 'Verstehen', desc: 'Wort-Blöcke per Klick oder Drag & Drop in die richtige Reihenfolge bringen, um korrekte englische Sätze zu bauen.' },
+                    { name: 'Grammar Visualizer', desc: 'Farbcodierte Satzbausteine zeigen anschaulich, wie Subjekt, Verb und Ort zusammenhängen.' },
+                    { name: 'Grammar Timeline', desc: 'Zeitformen und Abläufe visuell auf einer interaktiven Zeitachse verstehen.' },
+                    { name: 'Animated Dialogue', desc: 'Kurze Dialoge zwischen Charakteren (z. B. im Zoo oder Freizeitpark) mit synchronem Text.' },
+                    { name: 'Sentence Puzzle', desc: 'Zweigeteilte Sätze (Frage & Antwort zu What/Who/How/Where) logisch miteinander verbinden.' },
+                    { name: 'Listen & Repeat', desc: 'Sätze anhören, nachsprechen und die eigene Aussprache mit dem Original vergleichen.' },
+                    { name: 'Word Comparison', desc: 'Ähnliche Wörter oder Gegensätze (big/small, in/on/under) direkt gegenüberstellen.' }
+                ]
+            },
+            {
+                id: '03',
+                code: '03 – PRACTICE｜練習',
+                subtitle: 'Play & Repeat · Spielerisch üben & festigen',
+                color: 'emerald',
+                badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                headerBg: 'from-emerald-600 to-teal-600',
+                games: [
+                    { name: 'Memory Game', mvpRank: 3, mvpRole: 'Üben', desc: 'Klassisches Aufdeckspiel: Bildkarten mit den passenden englischen Vokabeln oder Audio-Clips paaren.' },
+                    { name: 'Puzzle Game', desc: 'Bild- und Wortpuzzles zusammensetzen, um das Zielmotiv freizuschalten.' },
+                    { name: 'Reaction Game', desc: 'Schnell reagieren, sobald das gesuchte englische Wort auf dem Bildschirm erscheint.' },
+                    { name: 'Word Scramble', desc: 'Buchstabensalat sortieren und das englische Wort korrekt zusammensetzen.' },
+                    { name: 'Drag & Drop', desc: 'Objekte an die richtige Position ziehen (ideal für "Position & Location" in Units 1–3).' },
+                    { name: 'Whack-a-Word', mvpRank: 4, mvpRole: 'Üben (Speed)', desc: 'Auf die richtigen Vokabel-Blöcke klicken, sobald sie auftauchen – trainiert Worterkennung & Tempo.' },
+                    { name: 'Word Shooter', desc: 'Das passende englische Wort zu einem Bild oder einer Übersetzung gezielt abschießen.' },
+                    { name: 'Falling Words', desc: 'Herabfallende Wörter rechtzeitig der richtigen Kategorie zuordnen, bevor sie den Boden erreichen.' },
+                    { name: 'Crossword', desc: 'Kinderfreundliches Kreuzworträtsel mit Bildhinweisen für das aktuelle Themen-Projekt.' },
+                    { name: 'English Bingo', desc: 'Gehörte oder gelesene Wörter auf dem 3x3- oder 4x4-Bingo-Feld markieren.' },
+                    { name: 'Treasure Hunt', desc: 'Mit englischen Richtungsangaben (Where / Coordinates) den versteckten Schatz finden.' },
+                    { name: 'Odd One Out', desc: 'Welches Wort passt nicht in die Gruppe? Logisches Denken und Wortschatz kombinieren.' },
+                    { name: 'Sentence Race', desc: 'Wettlauf gegen die Zeit: Sätze fehlerfrei vervollständigen, um den Charakter ins Ziel zu bewegen.' }
+                ]
+            },
+            {
+                id: '04',
+                code: '04 – CHALLENGE｜確認',
+                subtitle: 'Test your skills · Lernerfolg überprüfen',
+                color: 'amber',
+                badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+                headerBg: 'from-amber-500 to-orange-600',
+                games: [
+                    { name: 'Multiple Choice Quiz', mvpRank: 5, mvpRole: 'Überprüfen', desc: 'Strukturierter Wissens-Check mit 4 Antwortmöglichkeiten und direktem Feedback zum Lernerfolg.' },
+                    { name: 'Fill in the Blanks', desc: 'Lückentexte in kurzen Geschichten oder Dialogen mit den richtigen Vokabeln füllen.' },
+                    { name: 'Listening Test', desc: 'Hörverstehen prüfen: Kurze englische Sätze anhören und das passende Bild auswählen.' },
+                    { name: 'Translation Challenge', desc: 'Wörter und einfache Sätze zwischen Englisch und Deutsch/Japanisch übertragen.' },
+                    { name: 'Dictation', desc: 'Gehörtes englisches Wort über die Tastatur oder Buchstaben-Tiles korrekt schreiben.' },
+                    { name: 'Sentence Correction', desc: 'Den kleinen Fehler im englischen Satz entdecken und reparieren.' },
+                    { name: 'Picture Description', desc: 'Eine Szene aus dem Minecraft-Projekt mit den richtigen Bausteinen beschreiben.' },
+                    { name: 'Speed Test', desc: '60-Sekunden-Sprint: Wie viele Vokabeln erkennst du fehlerfrei hintereinander?' },
+                    { name: 'Final Challenge', desc: 'Abschlussprüfung am Ende einer 3er-Unit (z. B. nach Abschluss der Animal Farm).' },
+                    { name: 'Boss Battle', desc: 'Spielerischer Endgegner-Kampf: Jede richtige Antwort zieht dem Boss Energiepunkte ab!' }
+                ]
+            }
+        ];
+
+        // State
+        let currentPhaseFilter = 'all';
+        let mvpOnlyFilter = false;
+        let searchQuery = '';
+
+        // Initialize Lucide Icons & Render Content
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadSavedComments();
+            renderCurriculum();
+
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            });
+
+            // Search input listener
+            document.getElementById('game-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderCurriculum();
+            });
+
+            // Close modal on ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeGameModal();
+            });
+        });
+
+        // Toggle Minecraft Cards vs Table View
+        function toggleMcView(view) {
+            const cardsView = document.getElementById('mc-cards-view');
+            const tableView = document.getElementById('mc-table-view');
+            const btnCards = document.getElementById('btn-view-cards');
+            const btnTable = document.getElementById('btn-view-table');
+
+            if (view === 'cards') {
+                cardsView.classList.remove('hidden');
+                tableView.classList.add('hidden');
+                btnCards.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5';
+                btnTable.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer flex items-center gap-1.5';
+            } else {
+                cardsView.classList.add('hidden');
+                tableView.classList.remove('hidden');
+                btnTable.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5';
+                btnCards.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer flex items-center gap-1.5';
+            }
+        }
+
+        // Persist Minecraft Project Comments in LocalStorage & Sync Inputs
+        function loadSavedComments() {
+            const inputs = document.querySelectorAll('.mc-comment-input');
+            inputs.forEach(input => {
+                const proj = input.dataset.project;
+                const savedVal = localStorage.getItem('mc_comment_' + proj);
+                if (savedVal) input.value = savedVal;
+
+                input.addEventListener('input', (e) => {
+                    const val = e.target.value;
+                    localStorage.setItem('mc_comment_' + proj, val);
+                    // Sync across Card & Table inputs
+                    document.querySelectorAll(`.mc-comment-input[data-project="${proj}"]`).forEach(el => {
+                        if (el !== e.target) el.value = val;
+                    });
+                    // Show saved indicator
+                    const badge = document.getElementById('saved-' + proj);
+                    if (badge) {
+                        badge.style.opacity = '1';
+                        clearTimeout(badge._timer);
+                        badge._timer = setTimeout(() => badge.style.opacity = '0', 1500);
+                    }
+                });
+            });
+        }
+
+        // Set Phase Filter
+        function setPhaseFilter(phaseId) {
+            currentPhaseFilter = phaseId;
+            document.querySelectorAll('.phase-tab').forEach(btn => {
+                if (btn.dataset.phase === phaseId) {
+                    btn.className = 'phase-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition-all cursor-pointer';
+                } else {
+                    btn.className = 'phase-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition-all cursor-pointer';
+                }
+            });
+            renderCurriculum();
+        }
+
+        // Toggle Top 5 MVP Filter
+        function toggleMvpFilter() {
+            mvpOnlyFilter = !mvpOnlyFilter;
+            const btn = document.getElementById('toggle-mvp-only');
+            if (mvpOnlyFilter) {
+                btn.className = 'px-4 py-2.5 rounded-xl border border-amber-500 bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer';
+            } else {
+                btn.className = 'px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer';
+            }
+            renderCurriculum();
+        }
+
+        function resetFilters() {
+            currentPhaseFilter = 'all';
+            mvpOnlyFilter = false;
+            searchQuery = '';
+            document.getElementById('game-search').value = '';
+            setPhaseFilter('all');
+            const btn = document.getElementById('toggle-mvp-only');
+            btn.className = 'px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer';
+            renderCurriculum();
+        }
+
+        // Render Phases & Games Grid
+        function renderCurriculum() {
+            const container = document.getElementById('phases-container');
+            const emptyState = document.getElementById('empty-search-state');
+            container.innerHTML = '';
+
+            let totalVisibleGames = 0;
+
+            CURRICULUM_DATA.forEach(phase => {
+                if (currentPhaseFilter !== 'all' && phase.id !== currentPhaseFilter) return;
+
+                const filteredGames = phase.games.filter(game => {
+                    const matchesMvp = !mvpOnlyFilter || Boolean(game.mvpRank);
+                    const matchesSearch = !searchQuery || 
+                        game.name.toLowerCase().includes(searchQuery) || 
+                        game.desc.toLowerCase().includes(searchQuery);
+                    return matchesMvp && matchesSearch;
+                });
+
+                if (filteredGames.length === 0) return;
+                totalVisibleGames += filteredGames.length;
+
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'space-y-4';
+
+                // Phase Header Banner
+                sectionEl.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white px-5 py-4 rounded-2xl border border-slate-200 shadow-2xs">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg bg-gradient-to-r ${phase.headerBg} text-white font-display font-extrabold text-xs sm:text-sm tracking-wide">
+                                ${phase.code}
+                            </span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-600">
+                                ${phase.subtitle}
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">
+                            ${filteredGames.length} ${filteredGames.length === 1 ? 'Spiel' : 'Spiele'}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                        ${filteredGames.map(game => createGameCardHTML(game, phase)).join('')}
+                    </div>
+                `;
+
+                container.appendChild(sectionEl);
+            });
+
+            if (totalVisibleGames === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            lucide.createIcons();
+        }
+
+        function createGameCardHTML(game, phase) {
+            const isMvp = Boolean(game.mvpRank);
+            const borderClass = isMvp 
+                ? 'border-amber-400 ring-2 ring-amber-400/20 bg-gradient-to-b from-amber-50/40 to-white' 
+                : 'border-slate-200/90 bg-white hover:border-slate-300';
+
+            const mvpBadge = isMvp 
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-display font-extrabold text-[10px] uppercase tracking-wider shadow-2xs">
+                        ★ Top #${game.mvpRank} MVP
+                   </span>`
+                : `<span class="text-[11px] font-medium text-slate-400">JS Module</span>`;
+
+            return `
+                <div onclick="openGameModal('${game.name.replace(/'/g, "\\'")}')" 
+                     class="group cursor-pointer rounded-2xl border ${borderClass} p-5 flex flex-col justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            ${mvpBadge}
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-slate-900 group-hover:text-white text-slate-500 flex items-center justify-center transition-colors">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-slate-900 group-hover:text-emerald-700 transition-colors mb-1.5">
+                            ${game.name}
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                            ${game.desc}
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500 group-hover:text-slate-900">
+                        <span>${isMvp ? 'Fokus: ' + game.mvpRole : 'Vorschau öffnen'}</span>
+                        <span>→</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Interactive Modal Logic with Mini-Playable Demos for Top 5
+        function openGameModal(gameName) {
+            let foundGame = null;
+            let foundPhase = null;
+
+            for (const phase of CURRICULUM_DATA) {
+                const g = phase.games.find(item => item.name === gameName);
+                if (g) {
+                    foundGame = g;
+                    foundPhase = phase;
+                    break;
+                }
+            }
+
+            if (!foundGame) return;
+
+            document.getElementById('modal-phase-badge').textContent = foundPhase.code;
+            document.getElementById('modal-title').textContent = foundGame.name;
+            document.getElementById('modal-desc').textContent = foundGame.desc;
+
+            const mvpBanner = document.getElementById('modal-mvp-banner');
+            if (foundGame.mvpRank) {
+                mvpBanner.classList.remove('hidden');
+                mvpBanner.classList.add('flex');
+                document.getElementById('modal-mvp-text').textContent = 
+                    `Top #${foundGame.mvpRank} Prototyp – Lernzyklus-Stufe: ${foundGame.mvpRole}`;
+            } else {
+                mvpBanner.classList.add('hidden');
+                mvpBanner.classList.remove('flex');
+            }
+
+            renderModalSandbox(foundGame.name);
+
+            const modal = document.getElementById('game-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeGameModal() {
+            const modal = document.getElementById('game-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Mini Interactive Prototype Demos inside Modal
+        function renderModalSandbox(name) {
+            const sandbox = document.getElementById('modal-sandbox');
+
+            if (name === 'Picture Explorer') {
+                sandbox.innerHTML = `
+                    <p class="text-xs text-slate-500 mb-3">Klicke auf ein Tier der <strong>Animal Farm (Units 1–3)</strong>:</p>
+                    <div class="flex gap-3">
+                        <button onclick="document.getElementById('pe-out').innerHTML='🐄 <strong>Cow</strong> – <em>The cow is in the barn.</em>'" class="px-4 py-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-500 text-2xl shadow-2xs cursor-pointer">🐄</button>
+                        <button onclick="document.getElementById('pe-out').innerHTML='🐑 <strong>Sheep</strong> – <em>The sheep is next to the fence.</em>'" class="px-4 py-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-500 text-2xl shadow-2xs cursor-pointer">🐑</button>
+                        <button onclick="document.getElementById('pe-out').innerHTML='🐖 <strong>Pig</strong> – <em>The pig is under the tree.</em>'" class="px-4 py-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-500 text-2xl shadow-2xs cursor-pointer">🐖</button>
+                    </div>
+                    <div id="pe-out" class="mt-3 text-xs text-emerald-800 bg-emerald-50 px-3 py-2 rounded-lg border border-emerald-200">
+                        Wähle ein Objekt zum Entdecken!
+                    </div>
+                `;
+            } else if (name === 'Sentence Builder') {
+                sandbox.innerHTML = `
+                    <p class="text-xs text-slate-500 mb-2">Klicke die Bausteine in der richtigen Reihenfolge an:</p>
+                    <div id="sb-target" class="min-h-[34px] w-full bg-white border border-dashed border-indigo-300 rounded-lg px-3 py-1.5 text-xs font-bold text-indigo-900 mb-2.5 flex items-center justify-center gap-1.5">
+                        <span class="text-slate-400 font-normal">Satz erscheint hier...</span>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <button onclick="appendWord('Where')" class="px-2.5 py-1 bg-indigo-600 text-white rounded-lg text-xs font-semibold cursor-pointer">Where</button>
+                        <button onclick="appendWord('is')" class="px-2.5 py-1 bg-indigo-600 text-white rounded-lg text-xs font-semibold cursor-pointer">is</button>
+                        <button onclick="appendWord('the')" class="px-2.5 py-1 bg-indigo-600 text-white rounded-lg text-xs font-semibold cursor-pointer">the</button>
+                        <button onclick="appendWord('lion?')" class="px-2.5 py-1 bg-indigo-600 text-white rounded-lg text-xs font-semibold cursor-pointer">lion?</button>
+                        <button onclick="resetSentence()" class="px-2 py-1 bg-slate-200 text-slate-700 rounded-lg text-xs cursor-pointer">↺</button>
+                    </div>
+                `;
+                window._sbWords = [];
+            } else if (name === 'Memory Game') {
+                sandbox.innerHTML = `
+                    <p class="text-xs text-slate-500 mb-2.5">Finde das passende Paar (Vokabel ↔ Emoji):</p>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="this.textContent='🦁'; checkMem(this, 'lion')" class="mem-card w-12 h-12 bg-emerald-600 text-white font-bold rounded-xl text-sm cursor-pointer">?</button>
+                        <button onclick="this.textContent='Lion'; checkMem(this, 'lion')" class="mem-card w-12 h-12 bg-emerald-600 text-white font-bold rounded-xl text-xs cursor-pointer">?</button>
+                        <button onclick="this.textContent='🎡'; checkMem(this, 'park')" class="mem-card w-12 h-12 bg-emerald-600 text-white font-bold rounded-xl text-sm cursor-pointer">?</button>
+                        <button onclick="this.textContent='Park'; checkMem(this, 'park')" class="mem-card w-12 h-12 bg-emerald-600 text-white font-bold rounded-xl text-xs cursor-pointer">?</button>
+                    </div>
+                    <div id="mem-status" class="mt-2 text-[11px] font-semibold text-emerald-700"></div>
+                `;
+                window._memPick = null;
+            } else if (name === 'Whack-a-Word') {
+                sandbox.innerHTML = `
+                    <p class="text-xs text-slate-500 mb-2">Schnell! Klicke auf das Wort für <strong>「動物園」 (Zoo)</strong>:</p>
+                    <div class="flex gap-2">
+                        <button onclick="document.getElementById('waw-res').textContent='❌ Das ist Farm!'" class="px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold hover:bg-rose-50 cursor-pointer">Farm</button>
+                        <button onclick="document.getElementById('waw-res').textContent='⚡ Treffer! +100 Punkte!'" class="px-3.5 py-2 bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-xs hover:bg-emerald-600 cursor-pointer">Zoo</button>
+                        <button onclick="document.getElementById('waw-res').textContent='❌ Das ist Base!'" class="px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold hover:bg-rose-50 cursor-pointer">Base</button>
+                    </div>
+                    <div id="waw-res" class="mt-2 text-xs font-bold text-emerald-700"></div>
+                `;
+            } else if (name === 'Multiple Choice Quiz') {
+                sandbox.innerHTML = `
+                    <p class="text-xs font-semibold text-slate-800 mb-2">Welches Fragewort gehört zu <em>Units 10–12 (Amusement Park)</em>?</p>
+                    <div class="grid grid-cols-2 gap-2 w-full max-w-xs">
+                        <button onclick="document.getElementById('quiz-res').textContent='❌ What gehört zu Units 1–3.'" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold hover:border-amber-400 cursor-pointer">What</button>
+                        <button onclick="document.getElementById('quiz-res').textContent='✅ Richtig! Where (Ort / Richtung)'" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold hover:border-emerald-500 cursor-pointer">Where</button>
+                    </div>
+                    <div id="quiz-res" class="mt-2 text-xs font-bold text-slate-700"></div>
+                `;
+            } else {
+                sandbox.innerHTML = `
+                    <div class="p-3 text-center">
+                        <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-200/70 text-slate-600 mb-2">
+                            <i data-lucide="code" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            JavaScript-Modul bereit für die Integration in die nächste Ausbaustufe nach den Top-5-Prototypen.
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        // Sandbox helper functions
+        function appendWord(word) {
+            window._sbWords = window._sbWords || [];
+            window._sbWords.push(word);
+            const target = document.getElementById('sb-target');
+            const sentence = window._sbWords.join(' ');
+            target.innerHTML = sentence + (sentence === 'Where is the lion?' ? ' <span class="text-emerald-600 ml-1">✓</span>' : '');
+        }
+        function resetSentence() {
+            window._sbWords = [];
+            document.getElementById('sb-target').innerHTML = '<span class="text-slate-400 font-normal">Satz erscheint hier...</span>';
+        }
+        function checkMem(btn, key) {
+            btn.classList.remove('bg-emerald-600', 'text-white');
+            btn.classList.add('bg-white', 'text-slate-900', 'border', 'border-emerald-500');
+            if (!window._memPick) {
+                window._memPick = { btn, key };
+            } else if (window._memPick.btn !== btn) {
+                if (window._memPick.key === key) {
+                    document.getElementById('mem-status').textContent = '✓ Paar gefunden!';
+                    window._memPick = null;
+                } else {
+                    const prev = window._memPick.btn;
+                    window._memPick = null;
+                    setTimeout(() => {
+                        btn.textContent = '?';
+                        prev.textContent = '?';
+                        btn.className = 'mem-card w-12 h-12 bg-emerald-600 text-white font-bold rounded-xl text-sm cursor-pointer';
+                        prev.className = 'mem-card w-12 h-12 bg-emerald-600 text-white font-bold rounded-xl text-sm cursor-pointer';
+                    }, 500);
+                }
+            }
+        }
+
+        // Standalone index.html Download Feature
+        function downloadStandaloneHTML() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
