@@ -1,4 +1,4 @@
-## 3. NPC's Learning Games
+## 3. NPC's English Learning Games
 
 ### DISCOVER｜導入
 - Picture Explorer
